@@ -5,19 +5,20 @@ import (
 	"os"
 	"bufio"
 	"strings"
+	"strconv"
 )
 
 
 type Stat struct {
-	airTemp float32
-	airPressure float32
-	precipitation float32
-	windSpeed float32
-	windDirection float32
-	humidity float32
-	dewPoint float32
-	soilMoisture float32
-	cloudCover float32
+	airTemp *float64
+	airPressure *float64
+	precipitation *float64
+	windSpeed *float64
+	windDirection *float64
+	humidity *float64
+	dewPoint *float64
+	soilMoisture *float64
+	cloudCover *float64
 }
 
 
@@ -34,26 +35,64 @@ func Input() string{
 }
 
 func Get(){
-	weather, err := os.Open("test.csv")
-	if err != nil {
-	    fmt.Println(err)
-	}
-
-	scanner := bufio.NewScanner(weather)
-
-	for scanner.Scan() {
-		weather := scanner.Text()
-		value := strings.Split(weather, ",")
-		fmt.Printf("%s: %s\n", value[0], value[2])
-	}
+	var s Stat
+	fmt.Println("airTemp:",s.airTemp)
+	fmt.Println("airPressure:",s.airPressure)
+	fmt.Println("precipitation:",s.precipitation)
+	fmt.Println("windSpeed:",s.windSpeed)
+	fmt.Println("windDirection:",s.windDirection)
+	fmt.Println("humidity:",s.humidity)
+	fmt.Println("dewPoint:",s.dewPoint)
+	fmt.Println("soilMoisture:",s.soilMoisture)
+	fmt.Println("cloudCover:",s.cloudCover)
 }
 
-func Update(){
-
+func Update(s *Stat, id int, value string){
+	value = Input()
+	input := strconv.ParseFloat(value, 64)
+	switch id {
+		case 1 :
+			s.airTemp = input
+		case 2 :
+			s.airPressure = input
+		case 7 :
+			s.precipitation = input
+		case 11:
+			s.windSpeed = input
+		case 12:
+			s.windDirection = input
+		case 13:
+			s.humidity = input
+		case 14:
+			s.dewPoint = input
+		case 15:
+			s.soilMoisture = input
+		case 22:
+			s.cloudCover = input
+	}
 }
 
 func Clear(){
-
+	switch id {
+		case 1 :
+			s.airTemp = nil
+		case 2 :
+			s.airPressure = nil
+		case 7 :
+			s.precipitation = nil
+		case 11:
+			s.windSpeed = nil
+		case 12:
+			s.windDirection = nil
+		case 13:
+			s.humidity = nil
+		case 14:
+			s.dewPoint = nil
+		case 15:
+			s.soilMoisture = nil
+		case 22:
+			s.cloudCover = nil
+	}
 }
 
 func Exit(){
@@ -62,14 +101,12 @@ func Exit(){
 }
 
 //Menu func
-func Menu(Stat string) {
+func Menu() {
+	Stat := ""
 	for Stat != "exit"{
 		//Print for choose
 		Stat = Input()
-
         switch Stat {
-        	case "update":
-         		Update()
             case "get": //Show the list of note
             	Get()
             case "clear"://Add new note
@@ -78,8 +115,6 @@ func Menu(Stat string) {
             	Exit()
             default://Invalid input
 				 continue
-
-
         }
 	}
 }
