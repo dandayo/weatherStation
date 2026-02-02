@@ -1,0 +1,9 @@
+1,airTemp,NULL
+2,airPressure,NULL
+7,precipitation,NULL
+11,windSpeed,NULL
+12,windDirection,NULL
+13,humidity,NULL
+14,dewPoint,NULL
+15,soilMoisture,NULL
+22,cloudCover,NULL
