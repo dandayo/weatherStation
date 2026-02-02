@@ -21,6 +21,7 @@ type Stat struct {
 	cloudCover *float64
 }
 
+var s = Stat{}
 
 func main(){
 	fmt.Println("--- Weather Station ---")
@@ -47,7 +48,7 @@ func Get(){
 	fmt.Println("cloudCover:",s.cloudCover)
 }
 
-func Update(s *Stat, id int, value string){
+func Update(s, id int, value string){
 	value = Input()
 	input := strconv.ParseFloat(value, 64)
 	switch id {
@@ -72,27 +73,8 @@ func Update(s *Stat, id int, value string){
 	}
 }
 
-func Clear(){
-	switch id {
-		case 1 :
-			s.airTemp = nil
-		case 2 :
-			s.airPressure = nil
-		case 7 :
-			s.precipitation = nil
-		case 11:
-			s.windSpeed = nil
-		case 12:
-			s.windDirection = nil
-		case 13:
-			s.humidity = nil
-		case 14:
-			s.dewPoint = nil
-		case 15:
-			s.soilMoisture = nil
-		case 22:
-			s.cloudCover = nil
-	}
+func (state *Stat) Clear(){
+	*state = Stat{}
 }
 
 func Exit(){
