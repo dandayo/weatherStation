@@ -142,24 +142,36 @@ func Menu() {
             case "exit"://Delete the note
             	Exit()
 
-            default://Update
-
-				intFloat := strings.Split(newStat, ",")//separete numbers
-				if len(intFloat) != 2 {
-					continue
-				}
-				intIn := strings.TrimSpace(intFloat[0]) //integer and delete spaces
-				flIn := strings.TrimSpace(intFloat[1]) //float second number
-				i, err := strconv.Atoi(intIn)
-				if err != nil{
+             default:
+				parts := strings.Split(newStat, ",")
+				if len(parts) != 2 {
+					fmt.Println("Invalid input. Format: id,value or NULL")
 					continue
 				}
 
-				f, err := strconv.ParseFloat(flIn, 64)
-				if err != nil{
+				idStr := strings.TrimSpace(parts[0])
+				valStr := strings.TrimSpace(parts[1])
+
+				id, err := strconv.Atoi(idStr)
+				if err != nil {
+					fmt.Println("Invalid id")
 					continue
 				}
-				Update(s, i, f)
+
+				// handle NULL
+				var value float64
+				var isNull bool
+				if strings.EqualFold(valStr, "NULL") {
+					isNull = true
+				} else {
+					value, err = strconv.ParseFloat(valStr, 64)
+					if err != nil {
+						fmt.Println("Invalid value")
+						continue
+					}
+				}
+
+				UpdateWithNull(s, id, &value, isNull)
         }
 	}
 }
