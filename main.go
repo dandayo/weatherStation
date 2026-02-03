@@ -157,10 +157,16 @@ func Menu() {
 				if err != nil{
 					continue
 				}
+
 				f, err := strconv.ParseFloat(flIn, 64)
 				if err != nil{
 					continue
+					if flIn == "NULL"{
+						f = 0
+					}
 				}
+
+
 
 				Update(s, i, f)
 
