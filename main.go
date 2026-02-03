@@ -26,13 +26,6 @@ func main(){
 	Menu()
 }
 
-func Input() string{
-	reader := bufio.NewReader(os.Stdin)
-	answer, _ := reader.ReadString('\n')
-	answer = strings.TrimSpace(answer)
-	return answer
-}
-
 func Get(s *Stat){
 	if s.airTemp != nil {
 		fmt.Printf("airTemp:%v\n", *s.airTemp)
@@ -128,10 +121,13 @@ func Exit(){
 //Menu func
 func Menu() {
 	s := &Stat{}
-
+	reader := bufio.NewReader(os.Stdin)
 	for {
-		newStat := Input()
-		switch newStat {
+
+		answer, _ := reader.ReadString('\n')
+		answer = strings.TrimSpace(answer)
+
+		switch answer {
 		case "get":
 			Get(s)
 		case "clear":
@@ -139,7 +135,7 @@ func Menu() {
 		case "exit":
 			Exit()
 		default:
-			intFloat := strings.Split(newStat, ",")
+			intFloat := strings.Split(answer, ",")
 			if len(intFloat) != 2 {
 				continue
 			}
