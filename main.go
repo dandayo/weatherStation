@@ -123,7 +123,6 @@ func Clear() Stat{
 
 
 func Exit(){
-	fmt.Println("Exiting...")
 	os.Exit(0)
 }
 
@@ -152,7 +151,6 @@ func Menu() {
 				}
 				intIn := strings.TrimSpace(intFloat[0]) //integer and delete spaces
 				flIn := strings.TrimSpace(intFloat[1]) //float second number
-
 				i, err := strconv.Atoi(intIn)
 				if err != nil{
 					continue
@@ -161,15 +159,8 @@ func Menu() {
 				f, err := strconv.ParseFloat(flIn, 64)
 				if err != nil{
 					continue
-					if flIn == "NULL"{
-						f = 0
-					}
 				}
-
-
-
 				Update(s, i, f)
-
         }
 	}
 }
