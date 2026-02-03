@@ -113,9 +113,34 @@ func Clear() Stat{
 }
 
 
+
 func Exit(){
 	fmt.Println("Exiting...")
 	os.Exit(0)
+}
+
+func UpdateNull(s *Stat, id int){
+	switch id {
+		case 1 :
+			s.airTemp = nil
+		case 2 :
+			s.airPressure = nil
+		case 7 :
+			s.precipitation = nil
+		case 11:
+			s.windSpeed = nil
+		case 12:
+			s.windDirection = nil
+		case 13:
+			s.humidity = nil
+		case 14:
+			s.dewPoint = nil
+		case 15:
+			s.soilMoisture = nil
+		case 22:
+			s.cloudCover = nil
+
+	}
 }
 
 //Menu func
@@ -145,10 +170,18 @@ func Menu() {
 			if err != nil {
 				continue
 			}
-			f, err := strconv.ParseFloat(flIn, 64)
-			if err != nil {
+
+			var f float64
+			if flIn == "NULL"{
+				UpdateNull(s, i)
 				continue
 			}
+				f, err = strconv.ParseFloat(flIn, 64)
+				if err != nil {
+					continue
+				}
+
+
 			Update(s, i, f)
 		}
 	}
