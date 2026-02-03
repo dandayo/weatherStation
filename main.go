@@ -131,47 +131,29 @@ func Menu() {
 
 	for {
 		newStat := Input()
-		//Print for choose
-        switch newStat {
-            case "get": //Show the list of note
-            	Get(s)
-
-            case "clear"://Add new note
-            	*s = Clear()
-
-            case "exit"://Delete the note
-            	Exit()
-
-             default:
-				parts := strings.Split(newStat, ",")
-				if len(parts) != 2 {
-					fmt.Println("Invalid input. Format: id,value or NULL")
-					continue
-				}
-
-				idStr := strings.TrimSpace(parts[0])
-				valStr := strings.TrimSpace(parts[1])
-
-				id, err := strconv.Atoi(idStr)
-				if err != nil {
-					fmt.Println("Invalid id")
-					continue
-				}
-
-				// handle NULL
-				var value float64
-				var isNull bool
-				if strings.EqualFold(valStr, "NULL") {
-					isNull = true
-				} else {
-					value, err = strconv.ParseFloat(valStr, 64)
-					if err != nil {
-						fmt.Println("Invalid value")
-						continue
-					}
-				}
-
-				UpdateWithNull(s, id, &value, isNull)
-        }
+		switch newStat {
+		case "get":
+			Get(s)
+		case "clear":
+			*s = Clear()
+		case "exit":
+			Exit()
+		default:
+			intFloat := strings.Split(newStat, ",")
+			if len(intFloat) != 2 {
+				continue
+			}
+			intIn := strings.TrimSpace(intFloat[0])
+			flIn := strings.TrimSpace(intFloat[1])
+			i, err := strconv.Atoi(intIn)
+			if err != nil {
+				continue
+			}
+			f, err := strconv.ParseFloat(flIn, 64)
+			if err != nil {
+				continue
+			}
+			Update(s, i, f)
+		}
 	}
 }
