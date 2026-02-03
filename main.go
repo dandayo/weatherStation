@@ -42,42 +42,42 @@ func Get(s *Stat){
 	if s.airPressure != nil {
 		fmt.Println("airPressure:",*s.airPressure)
 	} else {
-		fmt.Println("airTemp:NULL")
+		fmt.Println("airPressure:NULL")
 	}
 	if s.precipitation != nil {
 		fmt.Println("precipitation:", *s.precipitation)
 	} else {
-		fmt.Println("airTemp:NULL")
+		fmt.Println("precipitation:NULL")
 	}
 	if s.windSpeed != nil {
 		fmt.Println("windSpeed:", *s.windSpeed)
 	} else {
-		fmt.Println("airTemp:NULL")
+		fmt.Println("windSpeed:NULL")
 	}
 	if s.windDirection != nil {
 		fmt.Println("windDirection:",*s.windDirection)
 	} else {
-		fmt.Println("airTemp:NULL")
+		fmt.Println("windDirection:NULL")
 	}
 	if s.humidity != nil {
 		fmt.Println("humidity:",*s.humidity)
 	} else {
-		fmt.Println("airTemp:NULL")
+		fmt.Println("humidity:NULL")
 	}
 	if s.dewPoint != nil {
 		fmt.Println("dewPoint:",*s.dewPoint)
 	} else {
-		fmt.Println("airTemp:NULL")
+		fmt.Println("dewPoint:NULL")
 	}
 	if s.soilMoisture != nil {
 		fmt.Println("soilMoisture:",*s.soilMoisture)
 	} else {
-		fmt.Println("airTemp:NULL")
+		fmt.Println("soilMoisture:NULL")
 	}
 	if s.cloudCover != nil {
 		fmt.Println("cloudCover:",*s.cloudCover)
 	} else {
-		fmt.Println("airTemp:NULL")
+		fmt.Println("cloudCover:NULL")
 	}
 
 }
@@ -102,6 +102,8 @@ func Update(s *Stat, id int, value float64){
 			s.soilMoisture = &value
 		case 22:
 			s.cloudCover = &value
+		default :
+
 	}
 }
 
@@ -156,6 +158,7 @@ func Menu() {
 				if err != nil{
 					return
 				}
+
 				Update(s, i, f)
 
         }
