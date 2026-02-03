@@ -147,6 +147,9 @@ func Menu() {
             default://Update
 
 				intFloat := strings.Split(newStat, ",")//separete numbers
+				if len(intFloat) != 2 {
+					continue
+				}
 				intIn := strings.TrimSpace(intFloat[0]) //integer and delete spaces
 				flIn := strings.TrimSpace(intFloat[1]) //float second number
 
