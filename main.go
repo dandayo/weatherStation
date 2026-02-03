@@ -102,8 +102,6 @@ func Update(s *Stat, id int, value float64){
 			s.soilMoisture = &value
 		case 22:
 			s.cloudCover = &value
-		default :
-
 	}
 }
 
@@ -123,6 +121,7 @@ func Clear() Stat{
 
 
 func Exit(){
+	fmt.Println("Exiting...")
 	os.Exit(0)
 }
 
