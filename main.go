@@ -21,11 +21,9 @@ type Stat struct {
 	cloudCover *float64
 }
 
-var s = Stat{}
-
 func main(){
 	fmt.Println("--- Weather Station ---")
-	Get()
+	Menu()
 }
 
 func Input() string{
@@ -35,47 +33,92 @@ func Input() string{
 	return answer
 }
 
-func Get(){
-	var s Stat
-	fmt.Println("airTemp:",s.airTemp)
-	fmt.Println("airPressure:",s.airPressure)
-	fmt.Println("precipitation:",s.precipitation)
-	fmt.Println("windSpeed:",s.windSpeed)
-	fmt.Println("windDirection:",s.windDirection)
-	fmt.Println("humidity:",s.humidity)
-	fmt.Println("dewPoint:",s.dewPoint)
-	fmt.Println("soilMoisture:",s.soilMoisture)
-	fmt.Println("cloudCover:",s.cloudCover)
+func Get(s *Stat){
+	if s.airTemp != nil {
+		fmt.Println("airTemp:",*s.airTemp)
+	} else {
+		fmt.Println("airTemp: NULL")
+	}
+	if s.airPressure != nil {
+		fmt.Println("airPressure:",*s.airPressure)
+	} else {
+		fmt.Println("airTemp: NULL")
+	}
+	if s.precipitation != nil {
+		fmt.Println("precipitation:", *s.precipitation)
+	} else {
+		fmt.Println("airTemp: NULL")
+	}
+	if s.windSpeed != nil {
+		fmt.Println("windSpeed:", *s.windSpeed)
+	} else {
+		fmt.Println("airTemp: NULL")
+	}
+	if s.windDirection != nil {
+		fmt.Println("windDirection:",*s.windDirection)
+	} else {
+		fmt.Println("airTemp: NULL")
+	}
+	if s.humidity != nil {
+		fmt.Println("humidity:",*s.humidity)
+	} else {
+		fmt.Println("airTemp: NULL")
+	}
+	if s.dewPoint != nil {
+		fmt.Println("dewPoint:",*s.dewPoint)
+	} else {
+		fmt.Println("airTemp: NULL")
+	}
+	if s.soilMoisture != nil {
+		fmt.Println("soilMoisture:",*s.soilMoisture)
+	} else {
+		fmt.Println("airTemp: NULL")
+	}
+	if s.cloudCover != nil {
+		fmt.Println("cloudCover:",*s.cloudCover)
+	} else {
+		fmt.Println("airTemp: NULL")
+	}
+
 }
 
-func Update(s, id int, value string){
-	value = Input()
-	input := strconv.ParseFloat(value, 64)
+func Update(s *Stat, id int, value float64){
 	switch id {
 		case 1 :
-			s.airTemp = input
+			s.airTemp = &value
 		case 2 :
-			s.airPressure = input
+			s.airPressure = &value
 		case 7 :
-			s.precipitation = input
+			s.precipitation = &value
 		case 11:
-			s.windSpeed = input
+			s.windSpeed = &value
 		case 12:
-			s.windDirection = input
+			s.windDirection = &value
 		case 13:
-			s.humidity = input
+			s.humidity = &value
 		case 14:
-			s.dewPoint = input
+			s.dewPoint = &value
 		case 15:
-			s.soilMoisture = input
+			s.soilMoisture = &value
 		case 22:
-			s.cloudCover = input
+			s.cloudCover = &value
 	}
 }
 
-func (state *Stat) Clear(){
-	*state = Stat{}
+func Clear() Stat{
+	var s Stat
+	s.airTemp = nil
+	s.airPressure = nil
+	s.precipitation = nil
+	s.windSpeed = nil
+	s.windDirection = nil
+	s.humidity = nil
+	s.dewPoint = nil
+	s.soilMoisture = nil
+	s.cloudCover = nil
+	return Stat{}
 }
+
 
 func Exit(){
 	fmt.Println("Exiting...")
@@ -84,19 +127,37 @@ func Exit(){
 
 //Menu func
 func Menu() {
-	Stat := ""
-	for Stat != "exit"{
+	s := &Stat{}
+
+	for {
+		newStat := Input()
 		//Print for choose
-		Stat = Input()
-        switch Stat {
+        switch newStat {
             case "get": //Show the list of note
-            	Get()
+            	Get(s)
+
             case "clear"://Add new note
-            	Clear()
+            	*s = Clear()
+
             case "exit"://Delete the note
             	Exit()
-            default://Invalid input
-				 continue
+
+            default://Update
+
+				intFloat := strings.Split(newStat, ",")//separete numbers
+				intIn := strings.TrimSpace(intFloat[0]) //integer and delete spaces
+				flIn := strings.TrimSpace(intFloat[1]) //float second number
+
+				i, err := strconv.Atoi(intIn)
+				if err != nil{
+					return
+				}
+				f, err := strconv.ParseFloat(flIn, 64)
+				if err != nil{
+					return
+				}
+				Update(s, i, f)
+
         }
 	}
 }
