@@ -152,11 +152,11 @@ func Menu() {
 
 				i, err := strconv.Atoi(intIn)
 				if err != nil{
-					return
+					continue
 				}
 				f, err := strconv.ParseFloat(flIn, 64)
 				if err != nil{
-					return
+					continue
 				}
 
 				Update(s, i, f)
