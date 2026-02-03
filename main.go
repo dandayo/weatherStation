@@ -42,7 +42,7 @@ func Get(s *Stat){
 	if s.airPressure != nil {
 		fmt.Println("airPressure:",*s.airPressure)
 	} else {
-		fmt.Println("airTemp: NULL")
+		fmt.Println("airTemp:NULL")
 	}
 	if s.precipitation != nil {
 		fmt.Println("precipitation:", *s.precipitation)
